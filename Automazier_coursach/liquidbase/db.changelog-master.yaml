@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-script-executions
+      author: automazier-team
+      changes:
+        - sqlFile:
+            path: changes/001-create-script-executions.sql
+            relativeToChangelogFile: true

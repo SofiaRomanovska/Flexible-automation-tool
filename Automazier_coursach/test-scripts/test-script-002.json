@@ -1,0 +1,34 @@
+{
+  "id": "script-002",
+  "name": "Manual Test Script",
+  "trigger": {
+    "type": "MANUALLY"
+  },
+  "actions": [
+    {
+      "type": "LOG",
+      "parameters": {
+        "message": "Manual script execution started by user"
+      }
+    },
+    {
+      "type": "LOG",
+      "parameters": {
+        "message": "Processing data and generating report..."
+      }
+    },
+    {
+      "type": "DOWNLOAD",
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/users/1",
+        "savePath": "/app/downloads/backup-data.json"
+      }
+    },
+    {
+      "type": "LOG",
+      "parameters": {
+        "message": "Manual script execution completed successfully"
+      }
+    }
+  ]
+}

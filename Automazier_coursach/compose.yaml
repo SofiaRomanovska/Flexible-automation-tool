@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  statistics:
+    build:
+      context: .
+      dockerfile: statistics/Dockerfile
+    image: yourorg/statistics:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    container_name: statistics
+    volumes:
+      - ./liquidbase:/liquidbase:ro
+    ports:
+      - "${STATISTICS_PORT:-8081}:${STATISTICS_PORT:-8081}"
+    environment:
+      - SERVER_PORT=${STATISTICS_PORT:-8081}
+      - SPRING_PROFILES_ACTIVE=prod
+      - POSTGRES_URL=jdbc:postgresql://postgres:5432/
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - SPRING_LIQUIBASE_CHANGE_LOG=file:/liquidbase/db.changelog-master.yaml
+
+  automatization:
+    build:
+      context: .
+      dockerfile: automatization/Dockerfile
+    image: automazier-automatization:latest
+    depends_on:
+      statistics:
+        condition: service_started
+    container_name: automatization
+    ports:
+      - "${AUTOMATIZATION_PORT:-8082}:${AUTOMATIZATION_PORT:-8082}"
+    volumes:
+      - C:\automazier_downloads:/app/downloads
+    environment:
+      - AUTOMATIZATION_PORT=${AUTOMATIZATION_PORT:-8082}
+      - STATISTICS_PORT=${STATISTICS_PORT:-8081}
+      - STATISTICS_SERVICE_URL=http://statistics:8081
+      - SMTP_HOST=${SMTP_HOST:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+
+volumes:
+  postgres_data:
+    name: statistics_postgres_data

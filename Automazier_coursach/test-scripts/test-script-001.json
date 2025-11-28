@@ -1,0 +1,37 @@
+{
+  "id": "script-001",
+  "name": "Daily Backup Script",
+  "trigger": {
+    "type": "CRON",
+    "expression": "0 * * * * *"
+  },
+  "actions": [
+    {
+      "type": "LOG",
+      "parameters": {
+        "message": "Starting daily backup process..."
+      }
+    },
+    {
+      "type": "DOWNLOAD",
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "savePath": "/app/downloads/backup-data.json"
+      }
+    },
+    {
+      "type": "OPEN_FILE",
+      "parameters": {
+        "filePath": "/app/downloads/backup-data.json"
+      }
+    },
+    {
+      "type": "EMAIL",
+      "parameters": {
+        "to": "admin@example.com",
+        "subject": "Daily Backup Completed",
+        "content": "The daily backup process has been completed successfully. Check C:\\automazier_downloads\\backup-data.json for details."
+      }
+    }
+  ]
+}

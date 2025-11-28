@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Automazier - Статистика</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Статистика виконання скриптів</h1>
+
+        <!-- Карточки статистики -->
+        <div class="stats-cards">
+            <div class="card">
+                <h3>Всього записів</h3>
+                <p class="stat-value" th:text="${summary.totalRecords}">0</p>
+            </div>
+            <div class="card card-success">
+                <h3>Успішно виконано</h3>
+                <p class="stat-value" th:text="${summary.successfulScripts}">0</p>
+            </div>
+            <div class="card card-error">
+                <h3>Помилок</h3>
+                <p class="stat-value" th:text="${summary.errorScripts}">0</p>
+            </div>
+            <div class="card card-highlight" th:if="${summary.mostExecutedScript != null}">
+                <h3>Найчастіше виконуваний</h3>
+                <p class="stat-label" th:text="${summary.mostExecutedScript.scriptName}">-</p>
+                <p class="stat-value" th:text="${summary.mostExecutedScript.executionCount} + ' разів'">0</p>
+            </div>
+        </div>
+
+        <!-- Таблиця останніх записів -->
+        <div class="recent-executions">
+            <h2>Останні 10 записів</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ID скрипта</th>
+                        <th>Назва</th>
+                        <th>Дата виконання</th>
+                        <th>Статус</th>
+                        <th>Коментар</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="exec : ${recentExecutions}">
+                        <td th:text="${exec.id}"></td>
+                        <td th:text="${exec.scriptId}"></td>
+                        <td th:text="${exec.scriptName}"></td>
+                        <td th:text="${#temporals.format(exec.timestamp, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                        <td>
+                            <span th:class="${exec.status == 'SUCCESS' ? 'status-success' : 'status-error'}"
+                                  th:text="${exec.status}"></span>
+                        </td>
+                        <td th:text="${exec.comment ?: '-'}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentExecutions)}">
+                        <td colspan="6" class="empty-message">Немає записів</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+com\example\automazier_coursach\dto\MostExecutedScriptDTO$MostExecutedScriptDTOBuilder.class
+com\example\automazier_coursach\dto\MostExecutedScriptDTO.class
+com\example\automazier_coursach\dto\ScriptExecutionDTO$ScriptExecutionDTOBuilder.class
+com\example\automazier_coursach\dto\ScriptExecutionDTO.class
+com\example\automazier_coursach\AutomazierCoursachApplication.class
+com\example\automazier_coursach\dto\StatisticsSummaryDTO$StatisticsSummaryDTOBuilder.class
+com\example\automazier_coursach\mapper\ScriptExecutionMapper.class
+com\example\automazier_coursach\repository\ScriptExecutionRepository.class
+com\example\automazier_coursach\entity\ScriptExecutionEntity.class
+com\example\automazier_coursach\controller\StatisticsWebController.class
+com\example\automazier_coursach\dto\StatisticsSummaryDTO.class
+com\example\automazier_coursach\service\StatisticsService.class
+com\example\automazier_coursach\exception\GlobalExceptionHandler.class
+com\example\automazier_coursach\controller\StatisticsApiController.class
+com\example\automazier_coursach\entity\ScriptExecutionEntity$ScriptExecutionEntityBuilder.class

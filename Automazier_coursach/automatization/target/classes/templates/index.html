@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automazier - Управління скриптами</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Automazier 🤖</h1>
+            <p class="subtitle">Управління та виконання автоматизованих скриптів</p>
+        </header>
+
+        <!-- Повідомлення про успіх/помилку -->
+        <div th:if="${successMessage}" class="alert alert-success">
+            <span>✓</span> <span th:text="${successMessage}">Success</span>
+        </div>
+
+        <div th:if="${errorMessage}" class="alert alert-error">
+            <span>✗</span> <span th:text="${errorMessage}">Error</span>
+        </div>
+
+        <!-- Форма завантаження JSON файлу -->
+        <div class="upload-section">
+            <h2>Завантажити новий скрипт</h2>
+            <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+                <div class="upload-form">
+                    <input type="file"
+                           name="file"
+                           id="file"
+                           accept=".json,application/json"
+                           required>
+                    <button type="submit" class="btn btn-primary">Завантажити скрипт</button>
+                </div>
+                <p class="help-text">Підтримуються тільки JSON файли з описом скриптів</p>
+            </form>
+        </div>
+
+        <!-- Кнопки масового керування -->
+        <div class="bulk-actions">
+            <h2>Масове керування</h2>
+            <form th:action="@{/toggleAll}" method="post" style="display: inline;">
+                <input type="hidden" name="action" value="enable">
+                <button type="submit" class="btn btn-success">Увімкнути всі скрипти</button>
+            </form>
+            <form th:action="@{/toggleAll}" method="post" style="display: inline;">
+                <input type="hidden" name="action" value="disable">
+                <button type="submit" class="btn btn-danger">Вимкнути всі скрипти</button>
+            </form>
+        </div>
+
+        <!-- Таблиця скриптів -->
+        <div class="scripts-section">
+            <h2>Список скриптів (<span th:text="${#lists.size(scripts)}">0</span>)</h2>
+
+            <div th:if="${#lists.isEmpty(scripts)}" class="empty-state">
+                <p>📋 Немає завантажених скриптів</p>
+                <p class="help-text">Завантажте JSON файл зі скриптом, щоб почати</p>
+            </div>
+
+            <table th:if="${!#lists.isEmpty(scripts)}" class="scripts-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Назва</th>
+                        <th>Тип тригеру</th>
+                        <th>Cron вираз</th>
+                        <th>Статус</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="script : ${scripts}">
+                        <td th:text="${script.id}" class="script-id">script-001</td>
+                        <td th:text="${script.name}" class="script-name">Script Name</td>
+                        <td>
+                            <span th:text="${script.trigger.type}"
+                                  class="badge"
+                                  th:classappend="${script.trigger.type.name() == 'CRON'} ? 'badge-cron' : 'badge-manual'">
+                                MANUALLY
+                            </span>
+                        </td>
+                        <td>
+                            <code th:if="${script.trigger.expression != null}"
+                                  th:text="${script.trigger.expression}">
+                                0 0 * * *
+                            </code>
+                            <span th:if="${script.trigger.expression == null}" class="no-cron">—</span>
+                        </td>
+                        <td>
+                            <span th:text="${script.status}"
+                                  class="status"
+                                  th:classappend="${script.status.name() == 'ENABLED'} ? 'status-enabled' : 'status-disabled'">
+                                ENABLED
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <!-- Кнопка "Активувати зараз" -->
+                            <form th:action="@{/execute/{id}(id=${script.id})}" method="post" style="display: inline;">
+                                <button type="submit"
+                                        class="btn btn-sm btn-primary"
+                                        title="Виконати скрипт зараз">
+                                    ▶ Виконати
+                                </button>
+                            </form>
+
+                            <!-- Кнопка "Призупинити/Поновити" -->
+                            <form th:action="@{/toggle/{id}(id=${script.id})}" method="post" style="display: inline;">
+                                <button type="submit"
+                                        class="btn btn-sm"
+                                        th:classappend="${script.status.name() == 'ENABLED'} ? 'btn-warning' : 'btn-success'"
+                                        th:title="${script.status.name() == 'ENABLED'} ? 'Вимкнути скрипт' : 'Увімкнути скрипт'">
+                                    <span th:if="${script.status.name() == 'ENABLED'}">⏸ Призупинити</span>
+                                    <span th:if="${script.status.name() == 'DISABLED'}">▶ Поновити</span>
+                                </button>
+                            </form>
+
+                            <!-- Кнопка "Видалити" -->
+                            <form th:action="@{/delete/{id}(id=${script.id})}"
+                                  method="post"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Ви впевнені, що хочете видалити скрипт?');">
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger"
+                                        title="Видалити скрипт">
+                                    🗑 Видалити
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Automazier | Курсова робота</p>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.transition = 'opacity 0.5s';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

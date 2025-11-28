@@ -1,0 +1,11 @@
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\AutomazierCoursachApplication.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\controller\StatisticsApiController.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\controller\StatisticsWebController.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\dto\MostExecutedScriptDTO.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\dto\ScriptExecutionDTO.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\dto\StatisticsSummaryDTO.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\entity\ScriptExecutionEntity.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\exception\GlobalExceptionHandler.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\mapper\ScriptExecutionMapper.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\repository\ScriptExecutionRepository.java
+C:\Users\sa095\IdeaProjects\Automazier_coursach\statistics\src\main\java\com\example\automazier_coursach\service\StatisticsService.java
